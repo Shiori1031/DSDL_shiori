@@ -1,0 +1,23 @@
+#
+# Formation leader-to-follower control input.
+# Broadcast from leader, includes RC stick inputs, leader attitude,
+# and leader angular velocity for formation control.
+#
+
+float16 throttle           # Leader throttle input  [-1, 1]
+float16 yaw                # Leader yaw input       [-1, 1]
+float16 roll               # Leader roll input      [-1, 1]
+float16 pitch              # Leader pitch input     [-1, 1]
+
+float16 att_roll           # Leader roll attitude  [rad]
+float16 att_pitch          # Leader pitch attitude [rad]
+float16 att_yaw            # Leader yaw attitude   [rad]
+
+float16 p                  # Leader body x angular velocity [rad/s]
+float16 q                  # Leader body y angular velocity [rad/s]
+float16 r                  # Leader body z angular velocity [rad/s]
+
+uint8 FLAG_VALID         = 1   # Control input is valid
+uint8 FLAG_STICKS_MOVING = 2   # Leader sticks are actively moving
+
+uint8 flags
